@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>С днём рождения, Нигора!</title>
+<meta name="claude:search" content="Интерактивная открытка-викторина ко дню рождения для Нигоры. Нужно ответить на семь вопросов, в конце появляется поздравление и видео. Нежный розовый дизайн, похоже на праздничную открытку или квиз.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff1f5;--bg2:#ffe3ec;--card:#fffdfb;--ink:#6b3a4d;--soft:#a97a8c;--berry:#dc5f89;--berry2:#f594b2;--ok:#7bbf95;--okbg:#e6f6ec;--warn:#f3b562;--warnbg:#fff1dc;--shadow:0 10px 30px rgba(194,64,107,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root{color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(circle at 15% 20%,#ffe9f0 0,transparent 45%),radial-gradient(circle at 85% 80%,#ffdce8 0,transparent 45%),linear-gradient(160deg,#fff7f9,#ffe8ef);background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.wrap{width:100%;max-width:560px;position:relative}
+.card{background:var(--card);border-radius:24px;padding:30px 24px;box-shadow:var(--shadow);text-align:center;transition:opacity .6s ease,transform .6s ease;position:relative}
+.card.hide{opacity:0;transform:translateY(-16px);pointer-events:none}
+.card.pre{opacity:0;transform:translateY(20px)}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:clamp(26px,6vw,34px);margin:8px 0 10px;color:var(--berry)}
+h2{font-size:clamp(20px,5vw,25px);margin:14px 0 20px;line-height:1.3}
+p{color:var(--soft);line-height:1.5;margin:0 0 20px}
+.emoji{font-size:44px}
+.prog{height:6px;background:#ffd9e6;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--berry2),var(--berry));transition:width .6s ease}
+.step{font-size:13px;color:var(--soft);margin-top:8px;letter-spacing:.05em}
+.opts{display:grid;gap:12px}
+button,.btn{font:inherit;cursor:pointer;border:2px solid #f4a9c2;border-radius:16px;padding:14px 16px;font-size:17px;color:var(--ink);background:linear-gradient(#fff,#ffe6ef);box-shadow:0 3px 8px rgba(220,95,137,.18);transition:transform .2s,background .3s,border-color .3s,box-shadow .3s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 14px rgba(194,64,107,.18)}
+button:disabled{cursor:default}
+.primary{background:linear-gradient(135deg,var(--berry2),var(--berry));color:#fff;padding:14px 28px;border-color:transparent;box-shadow:0 6px 16px rgba(220,95,137,.4)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);animation:pop .5s}
+.opt.no{background:var(--warnbg);border-color:var(--warn);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{min-height:48px;margin:16px 0 0;font-size:16px;color:var(--soft);opacity:0;transition:opacity .4s}
+.hint.show{opacity:1}
+.next{margin-top:6px;opacity:0;pointer-events:none;transition:opacity .4s}
+.next.show{opacity:1;pointer-events:auto}
+input[type=text],input[type=number]{font:inherit;width:100%;padding:14px;font-size:18px;text-align:center;border-radius:16px;border:2px solid var(--bg2);background:var(--card);color:var(--ink);margin-bottom:12px;outline:none}
+input:focus{border-color:var(--berry2)}
+.big{font-size:clamp(24px,6vw,32px);color:var(--berry);margin:20px 0;opacity:0;transform:scale(.9);transition:all .8s ease}
+.big.show{opacity:1;transform:none}
+video{width:100%;border-radius:18px;background:#000;max-height:60vh;margin-top:6px}
+.vtools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.vtools label{font-size:14px;cursor:pointer;color:var(--berry);text-decoration:underline}
+.fall{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.6}}
+.wrap{z-index:1}.card{background:#fff;border:2px solid #f9bfd2;box-shadow:0 16px 44px rgba(220,95,137,.3)}
+.deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55}
+.b1{width:340px;height:340px;background:#ffc9db;top:-90px;left:-90px}.b2{width:380px;height:380px;background:#ffd9e6;bottom:-120px;right:-100px}.b3{width:260px;height:260px;background:#ffe5c9;top:45%;right:-80px;opacity:.4}
+.fl{position:absolute;animation:bob 6s ease-in-out infinite;opacity:.8}
+@keyframes bob{50%{transform:translateY(-16px) rotate(8deg)}}
+.corner{position:absolute;font-size:clamp(70px,12vw,130px);opacity:.9}
+.c1{top:6px;left:8px}.c2{bottom:6px;right:8px;transform:scaleX(-1)}
+</style></head>
+<body><div class="deco"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="corner c1">🌸</div><div class="corner c2">🌸</div>
+<div class="fl" style="left:4%;top:22%;font-size:34px">🌷</div><div class="fl" style="left:8%;top:48%;font-size:26px;animation-delay:-2s">💗</div><div class="fl" style="left:3%;top:72%;font-size:38px;animation-delay:-4s">🦋</div><div class="fl" style="left:14%;top:88%;font-size:24px;animation-delay:-1s">✨</div><div class="fl" style="left:12%;top:10%;font-size:24px;animation-delay:-3s">🎀</div>
+<div class="fl" style="right:4%;top:14%;font-size:36px;animation-delay:-1s">🦋</div><div class="fl" style="right:7%;top:36%;font-size:28px;animation-delay:-3s">🌷</div><div class="fl" style="right:3%;top:58%;font-size:34px;animation-delay:-5s">🌸</div><div class="fl" style="right:12%;top:78%;font-size:24px;animation-delay:-2s">💗</div><div class="fl" style="right:14%;top:6%;font-size:22px;animation-delay:-4s">✨</div>
+<div class="fl" style="left:30%;top:4%;font-size:22px;animation-delay:-2s">🌸</div><div class="fl" style="left:68%;top:92%;font-size:26px;animation-delay:-3s">🎀</div><div class="fl" style="left:24%;top:94%;font-size:22px">🌷</div>
+</div><div class="wrap" id="wrap">
+
+<div class="card screen on" id="s-start"><div class="emoji">🎂</div><h1>С днём рождения, Нигора!</h1><p>Для вас приготовлена маленькая викторина. Ответьте на семь вопросов — и вас ждёт сюрприз.</p><button class="primary" id="go">Начнём ✨</button></div>
+
+<div class="card screen" id="s-q"><div class="prog"><i id="bar"></i></div><div class="step" id="step"></div><h2 id="qt"></h2><div class="opts" id="opts"></div><div class="hint" id="hint"></div><button class="primary next" id="next">Дальше →</button></div>
+
+<div class="card screen" id="s-age"><div class="prog"><i style="width:86%"></i></div><div class="step">Вопрос 7 из 7</div><h2>Сколько вам исполняется лет?</h2><input type="text" id="age" inputmode="numeric" placeholder="Ваш ответ" autocomplete="off"><button class="primary" id="send">Ответить</button><div class="big" id="big">На вид вам все 24❤️</div></div>
+
+<div class="card screen" id="s-end"><div class="emoji">💐</div><h1>Нигора, с днём рождения!</h1><p>Пусть в вашем доме всегда будет тепло, а рядом — любимые люди. Здоровья, радости и самых светлых дней!</p>
+<video id="v" controls playsinline preload="metadata" src="birthday-video.mp4"></video>
+</div>
+
+</div>
+<script>
+/* ВИДЕО: во встроенный src сохранена сжатая копия вашего ролика (1219.mp4).
+   Чтобы заменить видео, поменяйте src у <video id="v">.
+   При размещении страницы на своём сайте замените src у <video id="v"> на путь к файлу, например "birthday-video.mp4". */
+const Q=[
+["Когда вы вышли замуж?",["2007","2008","2011"],0],
+["В какой день?",["23 марта","22 декабря","31 февраля"],0],
+["В каком году приехали во Францию?",["2016","2018","2017"],2],
+["В каком городе родился самый младший?",["Драгиньян","Ницца","Париж"],1],
+["В каком году вы закончили Университет?",["2005","2003","2008"],2],
+["Сколько будет (x² − 1)/(x − 1) + √(x² − 6x + 9) = (x³ − 8)/(x − 2) + 7?",["Я не буду отвечать, у меня день рождения","4","2026"],0]];
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let cur=$('s-start');
+async function show(id){
+  cur.classList.add('hide');await wait(550);
+  cur.classList.remove('on','hide');
+  cur=$(id);cur.classList.add('pre','on');
+  void cur.offsetWidth;cur.classList.remove('pre');
+}
+let i=0;
+function render(){
+  const [t,o,c]=Q[i];
+  $('qt').textContent=t;$('step').textContent='Вопрос '+(i+1)+' из 7';
+  $('bar').style.width=(i/7*100)+'%';
+  $('hint').className='hint';$('hint').textContent='';$('next').classList.remove('show');
+  const box=$('opts');box.innerHTML='';
+  o.forEach((x,k)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=x;
+    b.onclick=()=>{
+      [...box.children].forEach(e=>e.disabled=true);
+      const hint=$('hint');
+      if(k===c){b.classList.add('ok');hint.textContent=['Именно так! 🌸','Верно, всё помните! 💖','Правильно! ✨'][i%3];}
+      else{b.classList.add('no');box.children[c].classList.add('ok');hint.textContent='Почти! Правильный ответ подсвечен 😊';}
+      hint.classList.add('show');
+      $('next').textContent=i===Q.length-1?'К последнему вопросу →':'Дальше →';
+      $('next').classList.add('show');
+    };
+    box.appendChild(b);
+  });
+}
+$('go').onclick=async()=>{await show('s-q');render();};
+$('next').onclick=async()=>{
+  const c=$('s-q');c.classList.add('hide');await wait(550);
+  i++;
+  if(i>=Q.length){c.classList.remove('hide');cur=c;await show('s-age');$('age').focus();return;}
+  render();c.classList.remove('hide');c.classList.add('pre');void c.offsetWidth;c.classList.remove('pre');
+};
+$('send').onclick=async()=>{
+  $('send').disabled=true;$('age').disabled=true;
+  $('big').classList.add('show');hearts();
+  await wait(2600);await show('s-end');hearts();
+};
+$('age').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click();});
+
+
+function hearts(){
+  const s=['💗','🌸','💖','✨','🌷'];
+  for(let n=0;n<22;n++){const d=document.createElement('div');d.className='fall';d.textContent=s[n%5];
+    d.style.left=Math.random()*100+'vw';d.style.fontSize=(16+Math.random()*18)+'px';
+    d.style.animationDuration=(3+Math.random()*3)+'s';d.style.animationDelay=Math.random()*1.2+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),8000);}
+}
+</script></body></html>
